@@ -142,6 +142,7 @@ namespace HacknetArchipelago.Patches
                         isConnected = true;
                         hasError = false;
 
+                        HacknetAPCore.CachedConnectionDetails = new Tuple<string,string,string>(archiURI, archiSlot, archiPassword);
                         hasReadLoginFile = true;
 
                         try
