@@ -68,7 +68,7 @@ namespace HacknetArchipelago.Patches
                 TextItem.doFontLabel(new Vector2(50, screenManager.GraphicsDevice.Viewport.Height - 100), "You don't have Labyrinths installed. Things might break.", GuiData.smallfont, Color.OrangeRed);
             }
             TextItem.doFontLabel(new Vector2(50, screenManager.GraphicsDevice.Viewport.Height - 75), "Extensions are disabled while the Archipelago mod is installed.", GuiData.smallfont, Color.Red);
-            TextItem.doFontLabel(new Vector2(50, screenManager.GraphicsDevice.Viewport.Height - 50), "For support, please contact @ohanamatsumae in the Archipelago Discord in #future-game-planning.", GuiData.smallfont, Color.White);
+            TextItem.doFontLabel(new Vector2(50, screenManager.GraphicsDevice.Viewport.Height - 50), "For support, use the #Hacknet thread in the Archipelago Discord server.", GuiData.smallfont, Color.White);
 
             Vector2 logoCenter = new((screenManager.GraphicsDevice.Viewport.Width - rightOffset) + 75 + 37, 310);
 
@@ -93,7 +93,7 @@ namespace HacknetArchipelago.Patches
                     archiSlot = "";
                 }
 
-                TextItem.doFontLabel(new Vector2(screenManager.GraphicsDevice.Viewport.Width - rightOffset, 300), "Archipelago Room Pass:", GuiData.smallfont, Color.White);
+                TextItem.doFontLabel(new Vector2(screenManager.GraphicsDevice.Viewport.Width - rightOffset, 300), "Archipelago Room Password:", GuiData.smallfont, Color.White);
                 archiPassword = TextBox.doTextBox(11114, screenManager.GraphicsDevice.Viewport.Width - rightOffset, 320, 300, 1, archiPassword, GuiData.smallfont);
                 if (Button.doButton(111140, screenManager.GraphicsDevice.Viewport.Width - rightOffset + 310, 320, clearButtonSize, clearButtonSize, "X", Color.Transparent))
                 {
@@ -212,11 +212,18 @@ namespace HacknetArchipelago.Patches
         [HarmonyPatch(typeof(MainMenu),nameof(MainMenu.drawMainMenuButtons))]
         static bool MainMenuButtons_Prefix(MainMenu __instance)
         {
-            if (isConnected) return true;
-
             Vector2 basePosition = new(180, 200);
             string notConnectedTitle = "Not Connected to Archipelago";
             string notConnected = "To start a new Hacknet session,\nyou must first connect to Archipelago.";
+
+            if (isConnected) {
+                if (!DLC1SessionUpgrader.HasDLC1Installed && HacknetAPCore.SlotData.ShuffleLabyrinths) {
+                    notConnectedTitle = "Labyrinths is enabled in Archipelago, but not installed!";
+                    notConnected = "Install Labyrinths or disable \"Shuffle Labyrinths\"\nin your Archipelago yaml to play.";
+                } else {
+                    return true;
+                }
+            }
 
             TextItem.doLabel(basePosition, notConnectedTitle, Color.Red);
             var offset = GuiData.font.MeasureString(notConnectedTitle);
