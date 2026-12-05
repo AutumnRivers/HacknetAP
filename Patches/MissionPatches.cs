@@ -144,7 +144,19 @@ namespace HacknetArchipelago.Patches
                 __instance.traceTime = 90.0f;
                 __instance.admin = new FastBasicAdministrator();
             }
-            
+
+            public const string HAX_COMP_ID = "haxServer";
+
+            [HarmonyPrefix]
+            [HarmonyPatch(typeof(Computer),"connect")]
+            public static bool DisconnectHax(Computer __instance, string ipFrom)
+            {
+                if (__instance.idName != HAX_COMP_ID) return true;
+                if (ipFrom != OS.currentInstance.thisComputer.ip) return true;
+
+                return false;
+            }
+
             public const string ENTROPY_EOS_MISSION_PATH = "Content/Missions/Entropy/StartingSet/eosMissions/eosIntroDelayer.xml";
             public const string ENTROPY_NAIX_MISSION_PATH = "Content/Missions/Entropy/ThemeHackTransitionMission.xml";
 
