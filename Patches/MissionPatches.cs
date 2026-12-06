@@ -118,6 +118,34 @@ namespace HacknetArchipelago.Patches
                 }
             }
 
+            [HarmonyPrefix]
+            [HarmonyPatch(typeof(ActiveMission),"sendEmail")]
+            public static void Prefix(ActiveMission __instance, object os)
+            {
+                var goals = __instance.goals;
+                bool addMissionChangedNote = false;
+                for(int i = 0; i < goals.Count; i++)
+                {
+                    var goal = goals[i];
+                    if(goal is FileDownloadMission downloadGoal)
+                    {
+                        if (!downloadGoal.target.EndsWith(".exe")) continue;
+                        addMissionChangedNote = true;
+                        break;
+                    } else if(goal is FileUploadMission uploadGoal)
+                    {
+                        if (!uploadGoal.target.EndsWith(".exe")) continue;
+                        addMissionChangedNote = true;
+                        break;
+                    }
+                }
+                if (addMissionChangedNote) {
+                    string originalBody = __instance.email.body;
+                    string newBody = originalBody + "\n\nArchipelago: The goal of this mission has changed. Instead of downloading or uploading the executable, you need admin access on the machine that has it.";
+                    __instance.email.body = newBody;
+                }
+            }
+
             public const string STRIKER_COMP_ID = "dAttackSource";
 
             [HarmonyPrefix]
