@@ -51,7 +51,7 @@ Run Hacknet with the `-disableweb` flag. This is an issue with Pathfinder, but i
 ### "I found a bug! How do I report it?"
 Ideally, [make an issue](https://github.com/AutumnRivers/HacknetAP/issues).  
 However, if you're in the [Archipelago Discord](https://discord.gg/archipelago), you can also bring it up in the 
-`Hacknet` thread in the `future-game-design` forum channel. ([Direct Link](https://discord.com/channels/731205301247803413/1130229745452331120))
+`Hacknet` thread in the `custom-games` forum channel. ([Direct Link](https://discord.com/channels/731205301247803413/1130229745452331120))
 
 ---
 ## Commands
