@@ -21,7 +21,7 @@ namespace HacknetArchipelago.Patches
             // or this isn't PlayerName.pcsav, do not cancel this command.
             if (ArchipelagoManager.SlotData.PointClickerMode == "vanilla") return;
             if (!isDestructive || targetComp.idName != "pointclicker") return;
-            if (cmdEvent.Args[1] != playerSave && cmdEvent.Os.display.commandArgs[1] != playerSave) return;
+            if (cmdEvent.Args[1] != playerSave && cmdEvent.Os.display.commandArgs[1] != playerSave && cmdEvent.Args[2] != playerSave) return;
 
             cmdEvent.Os.terminal.writeLine("Oops! You're not allowed to edit your own PointClicker save!");
             cmdEvent.Cancelled = true;
