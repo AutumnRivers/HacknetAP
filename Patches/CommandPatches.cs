@@ -50,8 +50,8 @@ namespace HacknetArchipelago.Patches
         {
             Folder binFolder = cmdEvent.Os.thisComputer.files.root.searchForFolder("bin");
             int fileIndexOfExeProgram = ProgramRunner.GetFileIndexOfExeProgram(cmdEvent.Args[0], binFolder);
-            string exeContent = binFolder.files[fileIndexOfExeProgram].data;
             if (fileIndexOfExeProgram >= 0 && fileIndexOfExeProgram != int.MaxValue) {
+                string exeContent = binFolder.files[fileIndexOfExeProgram].data;
                 var itemName = ArchipelagoItems.ArchipelagoDataToItemName(exeContent);
                 if (itemName == null) return;
                 if(!InventoryManager._localInventory.ContainsKey(itemName)) {
