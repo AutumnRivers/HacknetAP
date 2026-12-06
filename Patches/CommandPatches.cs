@@ -8,18 +8,22 @@ namespace HacknetArchipelago.Patches
 {
     internal class CommandPatches
     {
-        private static readonly List<string> _destructiveCommands = ["scp", "replace", "upload", "mv"];
+        private static readonly List<string> _destructiveCommands = ["scp", "replace", "upload", "mv", "up", "remline", "append"];
 
         public static void PreventModifyingPTCSaveData(CommandExecuteEvent cmdEvent)
         {
             var targetComp = cmdEvent.Os.connectedComp;
             string playerSave = cmdEvent.Os.defaultUser.name + ".pcsav";
-            bool isDestructive = _destructiveCommands.Contains(cmdEvent.Args[0]);
+            bool isDestructive = _destructiveCommands.Contains(cmdEvent.Args[0].ToLower());
 
-            if (!isDestructive || targetComp.idName != "pointclicker" ||
-                cmdEvent.Args[1] != playerSave) return;
+            // If pointclicker randomization is disabled,
+            // or this isn't a potentially dangerous command, not pointclicker,
+            // or this isn't PlayerName.pcsav, do not cancel this command.
+            if (ArchipelagoManager.SlotData.PointClickerMode == "vanilla") return;
+            if (!isDestructive || targetComp.idName != "pointclicker") return;
+            if (cmdEvent.Args[1] != playerSave && cmdEvent.Os.display.commandArgs[1] != playerSave) return;
 
-            cmdEvent.Os.terminal.writeLine("Oops! You're not allowed to do that.");
+            cmdEvent.Os.terminal.writeLine("Oops! You're not allowed to edit your own PointClicker save!");
             cmdEvent.Cancelled = true;
         }
 
