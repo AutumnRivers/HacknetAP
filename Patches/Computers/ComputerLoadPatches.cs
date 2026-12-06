@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 
 using Pathfinder.Event.Gameplay;
 using Pathfinder.Event.Loading;

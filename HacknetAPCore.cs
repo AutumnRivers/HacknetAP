@@ -134,6 +134,8 @@ namespace HacknetArchipelago
 
             EventManager<CommandExecuteEvent>.AddHandler(CommandPatches.PreventDownloadingUncollectedExecutables);
             EventManager<CommandExecuteEvent>.AddHandler(CommandPatches.PreventModifyingPTCSaveData);
+            EventManager<CommandExecuteEvent>.AddHandler(CommandPatches.PreventArchipelagoExesFailsafe);
+
 
             EventManager<CommandExecuteEvent>.AddHandler(ShellLimitPatch.LimitShells);
             EventManager<OSUpdateEvent>.AddHandler(RAMLimitPatch.LimitRAM);

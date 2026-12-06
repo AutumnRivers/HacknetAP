@@ -45,5 +45,20 @@ namespace HacknetArchipelago.Patches
                 cmdEvent.Os.write("You can't download that -- you haven't unlocked it yet!");
             }
         }
+
+        public static void PreventArchipelagoExesFailsafe(CommandExecuteEvent cmdEvent)
+        {
+            Folder binFolder = cmdEvent.Os.thisComputer.files.root.searchForFolder("bin");
+            int fileIndexOfExeProgram = ProgramRunner.GetFileIndexOfExeProgram(cmdEvent.Args[0], binFolder);
+            string exeContent = binFolder.files[fileIndexOfExeProgram].data;
+            if (fileIndexOfExeProgram >= 0 && fileIndexOfExeProgram != int.MaxValue) {
+                var itemName = ArchipelagoItems.ArchipelagoDataToItemName(exeContent);
+                if (itemName == null) return;
+                if(!InventoryManager._localInventory.ContainsKey(itemName)) {
+                    cmdEvent.Os.terminal.writeLine("You haven't unlocked this executable yet!");
+                    cmdEvent.Cancelled = true;
+                }
+            }
+        }
     }
 }
