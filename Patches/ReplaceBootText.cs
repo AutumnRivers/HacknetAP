@@ -30,7 +30,7 @@ namespace HacknetArchipelago.Patches
                     "~~~~~~~~~~~~~~~~~~~~~~~~~~~",
                     "To check your Archipelago connection status, run 'archistatus' at any time.",
                     " ",
-                    "If you need support, open an issue on the GitHub repository, or ask in the Archipelago Discord in #future-game-planning.",
+                    "If you need support, open an issue on the GitHub repository, or ask in the Archipelago Discord in the #Hacknet thread.",
                     " ",
                     "As long as the Archipelago mod is installed, you are free to save and load as you like.",
                     " ",
