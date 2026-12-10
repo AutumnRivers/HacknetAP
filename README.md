@@ -6,7 +6,6 @@ Hi, my name is Bit, and if you're reading this, I'm already dead.
 The circumstances of my death were... unique, to say the least. In order to prevent just anyone uncovering this rat's nest, I've scattered the programs you need across multiple different universes. Some very similar to your own, but most not.
 
 Work smart, work hard, and work in unison to find me and avenge my death. Doing this now is our last chance, I think.
-
 ---
 ## Installation
 * Download and install [Hacknet: Pathfinder](https://github.com/Arkhist/Hacknet-Pathfinder)
@@ -17,11 +16,8 @@ Work smart, work hard, and work in unison to find me and avenge my death. Doing 
     <img width="1114" height="630" alt="Windows File Explorer with HacknetAPClient.dll selected and the Properties button marked in red" src="https://github.com/user-attachments/assets/de2ac152-e0a3-4cc2-a792-43a51da0d995" />
     <img width="1114" height="630" alt="HacknetAPClient.dll Properties menu with the Unblock checkbox checked and marked in red" src="https://github.com/user-attachments/assets/325029b3-fe0c-4658-9f49-3097d44475c8" />
   </details>
-* Follow [How To Use](#how-to-use)
----
-## Additional Details
-* Hacknet Pathfinder **DOES NOT WORK ON MAC/OSX**. As such, HacknetAP does not support it, either.
-* HacknetAP is only tested with Archipelago 0.7.0 and will *not* work on versions earlier than 0.6.1! May not work on later versions.
+* Recommended mod: [KernelFix](https://github.com/LDTchara/KernelFix), primarily for playing the game at higher than 60FPS.
+* If you're unfamiliar with Archipelago, follow [How To Use](#how-to-use). (Otherwise, you can find the apworld [here](https://github.com/AutumnRivers/Archipelago-Hacknet/releases))
 ---
 ## Things to Note
 **These are important.** If you don't read them, you might think some things are broken.
@@ -40,23 +36,21 @@ Work smart, work hard, and work in unison to find me and avenge my death. Doing 
   * Inside this folder, you need to place at least 23 different music tracks that are of the `OGG Vorbis` file format.
   * Make sure it is OGG Vorbis. OGG Opus and OGG Theora **will not work** and will crash the game.
 * Stuck in a mission? Reply with "abandon" or "quit" to pause the mission while you pick up another.
- 
+* The X-C project mission might require responding with a different ID than usual.
+  * One of the 4 possible IDs *will* work, the cause of this is currently unknown.
+* Check [COMMANDS.md](./COMMANDS.md) to see which commands HacknetAP adds.
 ---
 ## Troubleshooting
 * First, check [Pathfinder's common issues](https://github.com/Arkhist/Hacknet-Pathfinder#troubleshooting).
+* Hacknet Pathfinder **DOES NOT WORK ON MAC/OSX**. As such, HacknetAP does not support it, either.
+* HacknetAP is only tested with Archipelago 0.7.0 and will *not* work on versions earlier than 0.6.1! May not work on later versions.
 
-### "Hacknet crashes with a complaint about XNAWebRenderer!"
-Run Hacknet with the `-disableweb` flag. This is an issue with Pathfinder, but it's most common on Linux.
+"Hacknet crashes with a complaint about XNAWebRenderer!"
+* Run Hacknet with the `-disableweb` flag. This is an issue with Pathfinder, but it's most common on Linux.
 
-### "I found a bug! How do I report it?"
-Ideally, [make an issue](https://github.com/AutumnRivers/HacknetAP/issues).  
-However, if you're in the [Archipelago Discord](https://discord.gg/archipelago), you can also bring it up in the 
-`Hacknet` thread in the `custom-games` forum channel. ([Direct Link](https://discord.com/channels/731205301247803413/1130229745452331120))
-
----
-## Commands
-Please see [COMMANDS.md](./COMMANDS.md).
-
+"I found a bug! How do I report it?"
+* Ideally, [make an issue](https://github.com/AutumnRivers/HacknetAP/issues).  
+* However, if you're in the [Archipelago Discord](https://discord.gg/archipelago), you can also bring it up in the [#Hacknet thread in the #custom-games forum channel](https://discord.com/channels/731205301247803413/1130229745452331120).
 ---
 ## How To Use
 * [Download/Install Archipelago](https://archipelago.gg/tutorial/Archipelago/setup/en#installing-the-archipelago-software)
@@ -69,7 +63,7 @@ Please see [COMMANDS.md](./COMMANDS.md).
     * `URI`: Full URI (`host:port`) where your game is hosted.
         * (e.g., `archipelago.gg:54321`, `localhost:38281`)
     * `Slot Name`: The name of *your* slot. (e.g., `Player1`, `Autumnet`)
-    * `Room Pass`: If you've set up a password for your room, put it here.
+    * `Room Password`: If you've set up a password for your room, put it here.
 * After entering the details, click `Connect To Archipelago`.
 * That's it - now you can start a new save file.
     * If you're resuming a previous game of Archipelago, you should instead load the respective savefile.
