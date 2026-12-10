@@ -235,6 +235,7 @@ namespace HacknetArchipelago.Managers
             bool itemsExist = ArchipelagoManager.Session.Items.AllItemsReceived.Count > 0;
             if (!itemsExist) return;
             var executableNames = ArchipelagoItems.ExecutableNames;
+            // TODO: Add Labyrinths executables
             var collectedExecutables = ArchipelagoManager.Session.Items.AllItemsReceived
                 .Where(i => executableNames.Contains(i.ItemDisplayName));
 

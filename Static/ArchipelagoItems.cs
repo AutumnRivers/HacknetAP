@@ -127,17 +127,17 @@ namespace HacknetArchipelago
         public static readonly List<string> ExecutableNames = new()
         {
             "FTPBounce", "SSHCrack", "SMTPOverflow", "WebServerWorm",
-            "SQL_MemCorrupt", "KBTPortTest", "eosDeviceScan", "DEC Suite",
+            "SQL_MemCorrupt", "KBTPortTest", "eosDeviceScan", "Decypher", "DECHead",
             "OpShell", "Tracekill", "ThemeChanger", "Clock", "HexClock",
             "HacknetEXE", "TorrentStreamInjector", "SSLTrojan", "FTPSprint",
-            "Mem Suite", "PacificPortcrusher", "ComShell", "NetmapOrganizer",
+            "PacificPortcrusher", "ComShell", "NetmapOrganizer",
             "DNotes", "Tuneswap", "ClockV2", "SignalScramble"
         };
 
         public static readonly List<string> LabyrinthsExecutableNames = new()
         {
-            "TorrentStreamInjector", "SSLTrojan", "Mem Suite", "PacificPortcrusher", "ComShell",
-            "NetmapOrganizer", "DNotes", "Tuneswap", "ClockV2", "SignalScramble"
+            "TorrentStreamInjector", "SSLTrojan", "MemForensics", "MemDumpGenerator", "PacificPortcrusher",
+            "ComShell", "NetmapOrganizer", "DNotes", "Tuneswap", "ClockV2", "SignalScramble"
         };
 
         public static long ArchipelagoDataToItem(string data)
@@ -160,6 +160,7 @@ namespace HacknetArchipelago
             string alternateItemName = execName;
             if (execName == "FTPBounce") alternateItemName = "FTPSprint";
             if (execName == "Decypher" || execName == "DECHead") alternateItemName = "DEC Suite";
+            if (execName == "MemForensics" || execName == "MemDumpGenerator" ) alternateItemName = "Mem Suite";
             if(InventoryManager.PlayerCollectedItem(execName) ||
                 InventoryManager.PlayerCollectedItem(alternateItemName))
             {

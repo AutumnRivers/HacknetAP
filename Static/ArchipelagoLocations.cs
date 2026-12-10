@@ -123,7 +123,7 @@ namespace HacknetArchipelago
             {
                 if (!hasRequiredItems) return false;
 
-                if(ArchipelagoItems.ExecutableNames.Contains(reqItem))
+                if(ArchipelagoItems.ExecutableNames.Contains(reqItem)) // TODO: Add labyrinths executables
                 {
                     hasRequiredItems = ArchipelagoItems.PlayerHasExecutable(reqItem);
                 } else
