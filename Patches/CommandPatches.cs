@@ -54,7 +54,7 @@ namespace HacknetArchipelago.Patches
                 string exeContent = binFolder.files[fileIndexOfExeProgram].data;
                 var itemName = ArchipelagoItems.ArchipelagoDataToItemName(exeContent);
                 if (itemName == null) return;
-                if(!InventoryManager._localInventory.ContainsKey(itemName)) {
+                if(!ArchipelagoItems.PlayerHasExecutable(itemName)) {
                     cmdEvent.Os.terminal.writeLine("You haven't unlocked this executable yet!");
                     cmdEvent.Cancelled = true;
                 }
