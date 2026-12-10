@@ -159,6 +159,7 @@ namespace HacknetArchipelago
         {
             string alternateItemName = execName;
             if (execName == "FTPBounce") alternateItemName = "FTPSprint";
+            if (execName == "Decypher" || execName == "DECHead") alternateItemName = "DEC Suite";
             if(InventoryManager.PlayerCollectedItem(execName) ||
                 InventoryManager.PlayerCollectedItem(alternateItemName))
             {

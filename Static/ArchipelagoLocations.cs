@@ -89,15 +89,15 @@ namespace HacknetArchipelago
                 "WebServerWorm", "SMTPOverflow"
                 ] },
 
-            { "Ghosting the Vault", ["DEC Suite"] },
-            { "Through the Spyglass", ["DEC Suite"] },
-            { "A Convincing Application", ["DEC Suite"] },
-            { "Two ships in the night", ["DEC Suite"] },
+            { "Ghosting the Vault", ["Decypher", "DECHead"] },
+            { "Through the Spyglass", ["Decypher", "DECHead"] },
+            { "A Convincing Application", ["Decypher", "DECHead"] },
+            { "Two ships in the night", ["Decypher", "DECHead"] },
 
-            { "Project Junebug", ["DEC Suite", "KBTPortTest"] },
+            { "Project Junebug", ["Decypher", "DECHead", "KBTPortTest"] },
 
             { "Bit -- Foundation", [
-                "DEC Suite", "KBTPortTest",
+                "Decypher", "DECHead", "KBTPortTest",
                 "SMTPOverflow", "WebServerWorm",
                 "SSHCrack", "SQL_MemCorrupt", "FTPBounce"
                 ] }
